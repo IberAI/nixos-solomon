@@ -51,6 +51,14 @@
         IdentitiesOnly = true;
         AddKeysToAgent = "yes";
       };
+
+      "forgejo" = {
+        HostName = "10.127.25.181";
+        User = "git";
+        IdentityFile = "~/.ssh/id_ed25519_forgejo";
+        IdentitiesOnly = true;
+        AddKeysToAgent = "yes";
+      };
     };
   };
 }
