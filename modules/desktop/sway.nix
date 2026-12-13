@@ -35,7 +35,6 @@
 
     services.greetd = {
       enable = true;
-      after = ["multi-user.target"];
 
       settings = {
         terminal = {
@@ -57,7 +56,15 @@
       };
     };
 
-    systemd.services.greetd.serviceConfig.Type = "idle";
+    systemd.services.greetd = {
+      after = ["mutli-user.target"];
+      serviceConfig = {
+        Type = "idle";
+        TTYReset = true;
+        TTYVHangup = true;
+        TTYVDisallocate = true;
+      };
+    };
 
     # security.pam.services.swaylock is already declared by the upstream sway
     # module (wayland-session.nix), so it is not repeated here.
