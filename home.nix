@@ -46,6 +46,7 @@
       videos = "${profile.homeDirectory}/Media/Videos";
 
       extraConfig = {
+        PASSWORDS = "${profile.homeDirectory}/Documents/Passwords";
         MEDIA = "${profile.homeDirectory}/Media";
         SCREENSHOTS = "${profile.homeDirectory}/Media/Pictures/ScreenShots";
         DEVELOPMENT = "${profile.homeDirectory}/Development";

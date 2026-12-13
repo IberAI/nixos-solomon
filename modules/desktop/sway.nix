@@ -38,7 +38,7 @@
 
       settings = {
         terminal = {
-          vt = lib.mkForce 7;
+          vt = lib.mkForce 2;
         };
 
         default_session = {
