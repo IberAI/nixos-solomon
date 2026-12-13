@@ -35,6 +35,7 @@
 
     services.greetd = {
       enable = true;
+      after = ["multi-user.target"];
 
       settings = {
         terminal = {
