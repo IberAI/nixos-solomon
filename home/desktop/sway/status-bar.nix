@@ -47,7 +47,7 @@ in {
           }
           {
             block = "memory";
-            interval = 10;
+            interval = 30;
           }
           {
             block = "sound";
