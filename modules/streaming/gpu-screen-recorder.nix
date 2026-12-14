@@ -69,11 +69,11 @@
 in {
   config = lib.mkIf cfg.enable {
     solomon.streaming.gpuScreenRecorder.targets = {
-      test-local.url = "rtmp://10.127.25.180/live/test-local";
-      twitch-test.url = "rtmp://10.127.25.180/live/twitch-test";
-      twitch.url = "rtmp://10.127.25.180/live/twitch";
-      multi.url = "rtmp://10.127.25.180/live/multi";
-      multi-local.url = "rtmp://10.127.25.180/live/multi-local";
+      test-local.url = "rtmp://10.127.25.180/live/";
+      twitch-test.url = "rtmp://10.127.25.180/live/";
+      twitch.url = "rtmp://10.127.25.180/live/";
+      multi.url = "rtmp://10.127.25.180/live/";
+      multi-local.url = "rtmp://10.127.25.180/live/";
     };
     # Installs the recorder and, crucially, the setcap wrapper for
     # gsr-kms-server. Without the module, KMS capture (the Wayland path) has to
