@@ -7,8 +7,15 @@ _: {
       ];
 
       auto-optimise-store = true;
-      max-jobs = "auto";
-      cores = 0;
+      max-jobs = 4;
+      cores = 4;
+
+      # Preserve build information
+      keep-outputs = true;
+      keep-derivations = true;
+
+      # Logging
+      log-lines = 50;
     };
 
     gc = {
