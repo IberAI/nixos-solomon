@@ -153,7 +153,7 @@ renamed rather than fatal, but it is noise either way.
 
 ## Order of operations
 
-1. Install NixOS 26.05 and generate a **fresh**
+1. Install NixOS 26.11 and generate a **fresh**
    `hosts/nixos/hardware-configuration.nix` on the target machine:
 
    ```sh

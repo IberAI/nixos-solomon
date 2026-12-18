@@ -1,6 +1,6 @@
 # Solomon Native NixOS
 
-This branch targets a native NixOS 26.05 system with Home Manager 26.05, Sway,
+This branch targets a native NixOS 26.11 system with Home Manager 26.11, Sway,
 PipeWire audio, Bluetooth, NVIDIA graphics, and a minimal module set. The
 hardware configuration is intentionally left for the target machine.
 
@@ -15,7 +15,8 @@ hardware configuration is intentionally left for the target machine.
   hostname, locale, keyboard layout, private include paths, and default desktop
   applications.
 - `scripts/` contains shell scripts that are packaged or read by Nix modules.
-- `templates/` contains examples for private files that must not be committed.
+- `templates/` contains project flakes and examples for private files that must
+  not be committed.
 - `docs/` contains operational notes and upgrade guides.
 - `Justfile` provides shortcuts for manual format, lint, check, build, test,
   and switch commands.
@@ -29,13 +30,17 @@ hardware configuration is intentionally left for the target machine.
   for everything this configuration uses, grouped by area.
 - [Machine Migration Checklist](docs/machine-migration.md) — what to copy to a
   fresh install, and which paths Home Manager refuses to activate over.
-- [NixOS 26.05 Flakes and Home Manager Guide](docs/nixos-flakes-home-manager-26.05.md)
+- [NixOS 26.11 Flakes and Home Manager Guide](docs/nixos-flakes-home-manager-26.11.md)
   — the flake workflow, state versions, updating inputs, and debugging.
 - [Secure Boot With Lanzaboote](docs/secure-boot.md) — how this repository uses
   signed boot by default and can be overridden to unsigned systemd-boot when
   needed.
 - [I2P With i2pd](docs/networking-i2pd.md) — local proxy endpoints, service
   checks, and when not to open inbound I2P ports.
+- [Networking Tools](docs/networking-tools.md) — NetworkManager, VPN, Tor,
+  I2P, SSH, Wireshark, and connection checks on this host.
+- [Development Templates](docs/development-templates.md) — create and update
+  C/C++ or general development projects from the exported flakes.
 - [Desktop Idle Locking and Development Shells](docs/desktop-idle-and-development.md)
   — session-managed locking, CUDA isolation, activation, and verification.
 - [Newsboat Rust and Security Feeds](docs/newsboat.md) — subscriptions,
@@ -48,16 +53,28 @@ Two catalogues answer most questions not covered above:
 
 ## Project Template
 
-Create a new general development project from this flake:
+Create a new general development project from this flake in an empty directory:
 
 ```sh
+mkdir my-project
+cd my-project
 nix flake init -t /path/to/nixos-solomon#dev-project
+nix develop
 ```
 
 The default template is also `dev-project`, so this works too:
 
 ```sh
 nix flake init -t /path/to/nixos-solomon
+```
+
+For the standalone C/C++ template, use `#c`:
+
+```sh
+mkdir my-c-project
+cd my-c-project
+nix flake init -t /path/to/nixos-solomon#c
+nix develop
 ```
 
 The repository's own `nix develop` shell contains configuration-maintenance
@@ -72,6 +89,7 @@ CUDA-compatible host compiler and the active NixOS driver under
 `/run/opengl-driver/lib`; ordinary shells do not pull in the toolkit through
 their hooks. See the [template README](templates/dev-project/README.md).
 Existing projects do not change automatically when a template is updated.
+See [Development Templates](docs/development-templates.md) for the full workflow.
 
 ## Private Identity Files
 
@@ -135,17 +153,19 @@ shared profile.
 
 The native profile enables:
 
-- PipeWire audio with ALSA, PulseAudio compatibility, JACK, and WirePlumber.
+- PipeWire audio with ALSA, PulseAudio compatibility, WirePlumber, and the
+  `pw-jack` wrapper for JACK applications.
 - Bluetooth through BlueZ and Blueman.
 - NVIDIA graphics with the open kernel module, modesetting, 32-bit graphics
-  support, and the 26.05 `production` driver branch.
+  support, and the `production` driver branch.
 - Removable media automounting through the Home Manager `udiskie` user service
   backed by the system `udisks2` service.
 - Sway as the native Wayland desktop, with i3-style keybindings,
   `i3status-rust`, Mako, Rofi, `nwg-displays`, Swaylock, Swayidle, Grim/Slurp
   screenshots, Wayland clipboard support, XWayland for X11-only clients, and
-  a `greetd`/`tuigreet` login on VT 7 with idle startup to avoid boot-status
-  output overwriting the prompt. Press `Super+O` to arrange multiple displays;
+  a `greetd`/`tuigreet` login on VT1 with text-greeter TTY settings and idle
+  startup to avoid boot-status output overwriting the prompt. Press `Super+O`
+  to arrange multiple displays;
   applying the layout saves monitor positions for future Sway sessions.
   Workspaces 1–5 belong to the LG on `DP-1`; 6–9 belong to the Philips on
   `HDMI-A-1`. `Super+1` through `Super+9` select them; adding Shift moves the

@@ -1,6 +1,6 @@
 # Project
 
-General C development flake for Nix 26.05.
+General C development flake for Nix 26.11.
 
 ## Start
 

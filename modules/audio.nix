@@ -1,4 +1,4 @@
-_: {
+{pkgs, ...}: {
   services.pulseaudio.enable = false;
 
   security.rtkit.enable = true;
@@ -12,8 +12,8 @@ _: {
     };
 
     pulse.enable = true;
-    jack.enable = true;
-
     wireplumber.enable = true;
   };
+
+  environment.systemPackages = [pkgs.pipewire.jack];
 }

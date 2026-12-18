@@ -80,6 +80,7 @@ Hostname from the profile, NetworkManager with the OpenConnect plugin, firewall
 enabled.
 
 - [NetworkManager documentation](https://networkmanager.dev/docs/)
+- [Repository networking tools guide](networking-tools.md)
 
 ### `modules/networking/i2p.nix` — `solomon.networking.i2p.enable`
 
@@ -92,11 +93,15 @@ NTCP2/SSU2, 256 KB/s, localhost-only HTTP proxy, SOCKS, SAM, I2CP and console.
 
 ### `modules/audio.nix`
 
-PipeWire with ALSA (plus 32-bit), PulseAudio replacement, JACK, and WirePlumber.
+PipeWire with ALSA (plus 32-bit), PulseAudio replacement, and WirePlumber. The
+`pw-jack` wrapper is installed for applications that need JACK compatibility;
+run one with `pw-jack <application>`. The deprecated global JACK library-path
+setting is not enabled.
 `services.pulseaudio` is explicitly disabled; `security.rtkit` is on so the
 audio threads can get real-time priority.
 
 - [PipeWire documentation](https://docs.pipewire.org/)
+- [`pw-jack` manual](https://docs.pipewire.org/1.6/page_man_pw-jack_1.html)
 - [WirePlumber documentation](https://pipewire.pages.freedesktop.org/wireplumber/)
 - [PipeWire on the NixOS wiki](https://wiki.nixos.org/wiki/PipeWire)
 
@@ -129,9 +134,9 @@ config exists and passes it to Sway with `--config`; it cannot fall back to an
 unrelated system config.
 
 Also sets up the only automatic startup path through `greetd` + `tuigreet`,
-runs the greeter on VT 7 so boot messages remain visible on the boot console
-without overwriting the prompt, and starts `greetd.service` as `Type=idle` so
-systemd waits for active startup jobs to finish before painting the TUI. It also
+runs the greeter on VT1 with the upstream text-greeter TTY settings, and starts
+`greetd.service` as `Type=idle` so systemd waits for active startup jobs to
+finish before painting the TUI. It also
 registers the fonts and declares the session-wide display-server variables —
 `NIXOS_OZONE_WL`, `QT_QPA_PLATFORM`, `SDL_VIDEODRIVER`, and `CLUTTER_BACKEND`.
 
@@ -162,7 +167,7 @@ sway portal routing — none of which are repeated in this repository.
 - [sway](https://swaywm.org/) · [`sway(5)` config man page](https://man.archlinux.org/man/sway.5)
 - [Sway on the NixOS wiki](https://wiki.nixos.org/wiki/Sway)
 - [wlroots](https://gitlab.freedesktop.org/wlroots/wlroots)
-- [greetd](https://sr.ht/~kennylevinsen/greetd/) · [`greetd(1)`](https://man.archlinux.org/man/greetd.1) · [tuigreet](https://github.com/apognu/tuigreet) · [Greetd on the NixOS wiki](https://wiki.nixos.org/wiki/Greetd)
+- [greetd](https://sr.ht/~kennylevinsen/greetd/) · [`greetd(1)`](https://man.archlinux.org/man/greetd.1) · [tuigreet](https://github.com/tuigreet/tuigreet) · [Greetd on the NixOS wiki](https://wiki.nixos.org/wiki/Greetd)
 - [Fonts on the NixOS wiki](https://wiki.nixos.org/wiki/Fonts)
 
 ### `modules/portals.nix`
@@ -181,6 +186,7 @@ SimpleX wrapper.
 
 - [udisks2 API](https://storaged.org/doc/udisks2-api/latest/)
 - [Tor Project](https://community.torproject.org/onion-services/)
+- [Repository networking tools guide](networking-tools.md)
 
 ### `modules/users.nix` — `solomon.user.enable`
 
@@ -280,13 +286,13 @@ swaymsg 'workspace --no-auto-back-and-forth number 2; move workspace to output D
 ```
 
 See the [Sway 1.12 workspace rules](https://github.com/swaywm/sway/blob/1.12/sway/sway.5.scd)
-and [Home Manager workspaceOutputAssign option](https://github.com/nix-community/home-manager/blob/release-26.05/modules/services/window-managers/i3-sway/lib/options.nix).
+and [Home Manager workspaceOutputAssign option](https://github.com/nix-community/home-manager/blob/release-26.11/modules/services/window-managers/i3-sway/lib/options.nix).
 
 `Super+L` and idle locking use the same lock command. It uses upstream
 Swaylock's `--indicator-idle-visible` option; `--indicator` is ambiguous in
 upstream Swaylock and causes it to exit before locking. Authentication is supplied
 by the NixOS Sway module's PAM service, as described in the
-[Home Manager Swaylock options](https://github.com/nix-community/home-manager/blob/release-26.05/modules/programs/swaylock.nix).
+[Home Manager Swaylock options](https://github.com/nix-community/home-manager/blob/release-26.11/modules/programs/swaylock.nix).
 
 The wrapper forwards arguments to Swaylock. Idle locking passes `--daemonize`
 with `swayidle -w`, allowing the service to wait until locking completes rather

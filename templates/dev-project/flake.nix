@@ -2,7 +2,7 @@
   description = "General development project";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
 
   outputs = {nixpkgs, ...}: let
@@ -91,7 +91,6 @@
         cudaPackages.cudatoolkit
         cudaPackages.cuda_nvcc
         cudaPackages.cuda_cudart
-        cudaPackages.cuda_nvprof
       ];
 
       mkShell = {

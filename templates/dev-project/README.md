@@ -1,6 +1,6 @@
 # Project
 
-General development flake for Nix 26.05.
+General development flake for Nix 26.11.
 
 ## Start
 
@@ -38,9 +38,11 @@ you do not need.
 
 The `cuda` and x86_64 `full` shells use the CUDA package set's
 `backendStdenv`, so the host C/C++ compiler is compatible with the pinned
-CUDA toolkit. They retain the combined `cudatoolkit`, NVCC, CUDA runtime,
-and nvprof tools. The combined toolkit supplies `CUDA_PATH` and `CUDA_HOME`
-for projects that expect one toolkit directory. It is large; remove it and
+CUDA toolkit. They include the combined `cudatoolkit`, NVCC, and CUDA runtime.
+NVIDIA [removed `nvprof` in CUDA 13](https://docs.nvidia.com/cuda/archive/13.0.1/cuda-toolkit-release-notes/index.html).
+Use Nsight Systems or Nsight Compute in a project that needs profiling. The
+combined toolkit supplies `CUDA_PATH` and
+`CUDA_HOME` for projects that expect one toolkit directory. It is large; remove it and
 choose individual CUDA components if your project does not need that layout.
 
 Only these shells set `CUDA_PATH`, `CUDA_HOME`, and `LD_LIBRARY_PATH`.

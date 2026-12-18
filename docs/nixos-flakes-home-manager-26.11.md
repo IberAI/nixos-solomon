@@ -1,7 +1,7 @@
-# NixOS 26.05 Flakes and Home Manager Guide
+# NixOS 26.11 Flakes and Home Manager Guide
 
-This document captures the flake-based workflow this repository uses for a fresh
-native NixOS 26.05 and Home Manager 26.05 installation. It is written for this
+This document captures the flake-based workflow this repository uses for NixOS
+26.11 and Home Manager 26.11. It is written for this
 repository's layout:
 
 - `flake.nix` owns pinned inputs, formatter, dev shell, checks, and
@@ -13,20 +13,18 @@ repository's layout:
 
 ## Current Version State
 
-At the time this guide was written, the official stable NixOS manual is for
-26.05 and the nix.dev reference lists Nix 2.34 as the Nix version in Nixpkgs
-26.05. This branch tracks:
+This branch tracks the 26.11 release branches:
 
 ```nix
-nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
 home-manager = {
-  url = "github:nix-community/home-manager/release-26.05";
+  url = "github:nix-community/home-manager/release-26.11";
   inputs.nixpkgs.follows = "nixpkgs";
 };
 ```
 
-When refreshing the 26.05 lock file, update the inputs and test before switching:
+When refreshing the 26.11 lock file, update the inputs and test before switching:
 
 ```sh
 nix flake update nixpkgs home-manager
@@ -35,8 +33,8 @@ sudo nixos-rebuild test --flake .#nixos
 sudo nixos-rebuild switch --flake .#nixos
 ```
 
-Because this branch is intended for a brand-new installation, both
-`system.stateVersion` and `home.stateVersion` are set to `26.05`.
+This machine keeps its original `system.stateVersion` and `home.stateVersion`
+at `26.05`; these are compatibility markers, not input release pins.
 
 ## Required Nix Settings
 
@@ -93,10 +91,10 @@ A NixOS host flake should keep inputs explicit and outputs boring:
 ```nix
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -125,8 +123,8 @@ A NixOS host flake should keep inputs explicit and outputs boring:
 
 Keep these rules:
 
-- Pin release branches for stable systems: `nixos-26.05` with
-  `home-manager/release-26.05`.
+- Pin release branches for stable systems: `nixos-26.11` with
+  `home-manager/release-26.11`.
 - Use `inputs.<name>.inputs.nixpkgs.follows = "nixpkgs"` when a flake should
   share the same pinned Nixpkgs revision.
 - Pin Lanzaboote to a release tag and import its module unconditionally. This
@@ -193,8 +191,8 @@ Use NixOS modules for system concerns:
 
 State versions are not release selectors. For an existing machine they should
 usually stay at the version originally installed, even when inputs move forward.
-This branch is different: it is for a new NixOS 26.05 installation, so both state
-versions intentionally start at 26.05.
+This machine was initially configured with state version `26.05`. Keep both
+state versions at that value when updating the inputs to 26.11.
 
 ```nix
 system.stateVersion = "26.05";
@@ -359,7 +357,7 @@ home-manager.extraSpecialArgs = {
   bad rebuild.
 - Prefer `lib.mkIf config.solomon.<feature>.enable` for feature gates, as the
   existing modules do.
-- Keep Home Manager activation tied to `nixos-rebuild` for this VM unless you
+- Keep Home Manager activation tied to `nixos-rebuild` for this machine unless you
   intentionally want independent user-level deployments.
 
 ## Source References
@@ -367,7 +365,7 @@ home-manager.extraSpecialArgs = {
 - Nix flakes overview: https://nix.dev/concepts/flakes.html
 - Nix flake update reference: https://nix.dev/manual/nix/latest/command-ref/new-cli/nix3-flake-update.html
 - Nix configuration reference: https://nix.dev/manual/nix/latest/command-ref/conf-file.html
-- NixOS manual, stable 26.05: https://nixos.org/manual/nixos/stable/
+- NixOS manual, stable: https://nixos.org/manual/nixos/stable/
 - Nixpkgs manual, stable: https://nixos.org/manual/nixpkgs/stable/
 - Home Manager flakes: https://nix-community.github.io/home-manager/nix-flakes.html
 - Home Manager NixOS module: https://nix-community.github.io/home-manager/installation/nixos.html

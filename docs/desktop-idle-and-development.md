@@ -94,6 +94,6 @@ checks and how to update existing projects. The
 
 ## Upstream references
 
-- [Home Manager 26.05 swayidle options and service](https://github.com/nix-community/home-manager/blob/release-26.05/modules/services/swayidle.nix)
+- [Home Manager 26.11 swayidle options and service](https://github.com/nix-community/home-manager/blob/release-26.11/modules/services/swayidle.nix)
 - [Swayidle wait/daemonize guidance](https://github.com/swaywm/swayidle/blob/master/swayidle.1.scd)
-- [Nixpkgs CUDA documentation](https://github.com/NixOS/nixpkgs/blob/nixos-26.05/doc/languages-frameworks/cuda.section.md)
+- [Nixpkgs CUDA documentation](https://github.com/NixOS/nixpkgs/blob/nixos-26.11/doc/languages-frameworks/cuda.section.md)

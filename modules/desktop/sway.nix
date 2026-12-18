@@ -35,34 +35,23 @@
 
     services.greetd = {
       enable = true;
+      useTextGreeter = true;
 
       settings = {
-        terminal = {
-          vt = lib.mkForce 2;
-        };
-
         default_session = {
-          command = "${lib.getExe pkgs.tuigreet} \
-        --greeting Solomon \
-        --time \
-        --width 72 \
-        --remember \
-        --remember-user-session \
-        --asterisks \
-        --cmd /etc/sway/solomon-session";
+          command = lib.concatStringsSep " " [
+            (lib.getExe pkgs.tuigreet)
+            "--greeting Solomon"
+            "--time"
+            "--width 72"
+            "--remember"
+            "--remember-user-session"
+            "--asterisks"
+            "--cmd /etc/sway/solomon-session"
+          ];
 
           user = "greeter";
         };
-      };
-    };
-
-    systemd.services.greetd = {
-      after = ["mutli-user.target"];
-      serviceConfig = {
-        Type = "idle";
-        TTYReset = true;
-        TTYVHangup = true;
-        TTYVDisallocate = true;
       };
     };
 

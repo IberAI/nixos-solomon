@@ -1,7 +1,6 @@
 # Upstream Reference Index
 
-Documentation for everything this configuration actually uses. Every link was
-checked and returned HTTP 200 at the time of writing.
+Documentation for the components and tools used by this configuration.
 
 Two pages answer most day-to-day questions:
 
@@ -53,7 +52,7 @@ Two pages answer most day-to-day questions:
 | wlroots | <https://gitlab.freedesktop.org/wlroots/wlroots> |
 | greetd | <https://sr.ht/~kennylevinsen/greetd/> |
 | `greetd(1)` | <https://man.archlinux.org/man/greetd.1> |
-| tuigreet | <https://github.com/apognu/tuigreet> |
+| tuigreet | <https://github.com/tuigreet/tuigreet> |
 | Greetd on NixOS | <https://wiki.nixos.org/wiki/Greetd> |
 | i3status-rust | <https://greshake.github.io/i3status-rust/i3status_rs/> |
 | mako notifications | <https://github.com/emersion/mako> |
@@ -76,6 +75,7 @@ Two pages answer most day-to-day questions:
 | NVIDIA on NixOS | <https://wiki.nixos.org/wiki/Nvidia> |
 | NVIDIA open kernel modules | <https://github.com/NVIDIA/open-gpu-kernel-modules> |
 | PipeWire | <https://docs.pipewire.org/> |
+| `pw-jack` | <https://docs.pipewire.org/1.6/page_man_pw-jack_1.html> |
 | WirePlumber | <https://pipewire.pages.freedesktop.org/wireplumber/> |
 | PipeWire on NixOS | <https://wiki.nixos.org/wiki/PipeWire> |
 | PulseAudio (compat layer) | <https://www.freedesktop.org/wiki/Software/PulseAudio/> |
@@ -100,6 +100,8 @@ Two pages answer most day-to-day questions:
 | Component | Link |
 | --- | --- |
 | NetworkManager | <https://networkmanager.dev/docs/> |
+| NetworkManager `nmcli` | <https://networkmanager.dev/docs/api/latest/nmcli> |
+| OpenConnect | <https://casper.infradead.org/openconnect/manual.html> |
 | i2pd | <https://i2pd.readthedocs.io/en/latest/> |
 | i2pd source | <https://github.com/PurpleI2P/i2pd> |
 | Tor onion services | <https://community.torproject.org/onion-services/> |
