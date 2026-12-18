@@ -3,62 +3,85 @@
   lib,
   pkgs,
   ...
-}: {
-  config = lib.mkIf config.solomon.networking.i2p.enable {
+}: let
+  cfg = config.solomon.networking.i2p;
+in {
+  config = lib.mkIf cfg.enable {
     services.i2pd = {
       enable = true;
       package = pkgs.i2pd;
 
-      logLevel = "warn";
-      enableIPv4 = true;
-      enableIPv6 = false;
-      notransit = true;
-      floodfill = false;
-      upnp.enable = false;
-      bandwidth = 256;
+      autoRestart = true;
+      checkConfig = true;
+      gracefulShutdown = true;
 
-      ntcp2 = {
-        enable = true;
-        published = false;
-        port = 0;
-      };
+      settings = {
+        # General configuration
+        loglevel = "warn";
+        bandwidth = 256;
 
-      ssu2 = {
-        enable = true;
-        published = false;
-        port = 0;
-      };
+        # Network
+        ipv4 = true;
+        ipv6 = false;
 
-      proto = {
+        # Privacy
+        notransit = true;
+        floodfill = false;
+        share = 0;
+
+        # UPnP
+        upnp = {
+          enabled = false;
+        };
+
+        # NTCP2 transport
+        ntcp2 = {
+          enabled = true;
+          published = false;
+          port = 0;
+        };
+
+        # SSU2 transport
+        ssu2 = {
+          enabled = true;
+          published = false;
+          port = 0;
+        };
+
+        # HTTP router console
         http = {
-          enable = true;
+          enabled = true;
           address = "127.0.0.1";
           port = 7070;
-          strictHeaders = true;
+          strictheaders = true;
           hostname = "127.0.0.1";
         };
 
-        httpProxy = {
-          enable = true;
+        # HTTP proxy
+        httpproxy = {
+          enabled = true;
           address = "127.0.0.1";
           port = 4444;
         };
 
-        socksProxy = {
-          enable = true;
+        # SOCKS proxy
+        socksproxy = {
+          enabled = true;
           address = "127.0.0.1";
           port = 4447;
-          outproxyEnable = false;
+          outproxy = "";
         };
 
+        # SAM API
         sam = {
-          enable = true;
+          enabled = true;
           address = "127.0.0.1";
           port = 7656;
         };
 
+        # I2CP API
         i2cp = {
-          enable = true;
+          enabled = true;
           address = "127.0.0.1";
           port = 7654;
         };

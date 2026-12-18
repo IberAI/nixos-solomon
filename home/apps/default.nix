@@ -8,5 +8,6 @@ _: {
     ./scientific.nix
     ./messaging/default.nix
     ./discord.nix
+    ./super-productivity.nix
   ];
 }
