@@ -7,6 +7,8 @@ _: {
       ];
 
       auto-optimise-store = true;
+      max-jobs = "auto";
+      cores = 0;
     };
 
     gc = {
